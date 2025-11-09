@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fertilizer Usage Guide - Sustainable Farming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5016;
+            --secondary-green: #4a7c2c;
+            --light-green: #a8d08d;
+            --accent-green: #70ad47;
+            --earth-brown: #8b6f47;
+            --light-brown: #d4a574;
+            --off-white: #f5f1e8;
+            --white: #ffffff;
+            --text-dark: #2c2c2c;
+            --text-light: #666666;
+            --border-color: #ddd;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --error: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--light-green);
+        }
+
+        .language-selector {
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+            font-size: 0.9rem;
+        }
+
+        .language-selector:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, var(--secondary-green) 0%, var(--accent-green) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .banner p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+
+        section h2 {
+            color: var(--primary-green);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--accent-green);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-left: 5px solid var(--accent-green);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--secondary-green);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 3px rgba(112, 173, 71, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(45, 80, 22, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Recommendation Tool */
+        .recommendation-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--light-brown);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .recommendation-result {
+            background: linear-gradient(135deg, rgba(112, 173, 71, 0.1) 0%, rgba(168, 208, 141, 0.1) 100%);
+            border-left: 5px solid var(--success);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .recommendation-result.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .result-item {
+            background: var(--white);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .result-item strong {
+            color: var(--primary-green);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            margin-bottom: -2px;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-green);
+            border-bottom-color: var(--accent-green);
+        }
+
+        .tab-btn:hover {
+            color: var(--secondary-green);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* FAQ Styles */
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--light-green);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-green);
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(168, 208, 141, 0.1);
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle.open {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            background: rgba(168, 208, 141, 0.05);
+        }
+
+        .faq-answer.show {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--light-green);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--off-white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--light-green);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1.5rem;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, var(--success) 0%, #229954 100%);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .banner h1 {
+                font-size: 1.8rem;
+            }
+
+            .banner {
+                padding: 2rem 1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .tabs {
+                gap: 0.5rem;
+            }
+
+            .tab-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .header-container {
+                padding: 0.5rem 0;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Hidden initially */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">🌾</span>
+                <span>Fertilizer Guide</span>
+            </div>
+            <nav id="mainNav">
+                <a onclick="scrollToSection('home')">Home</a>
+                <a onclick="scrollToSection('fertilizer-info')">Fertilizers</a>
+                <a onclick="scrollToSection('tool')">Recommendation</a>
+                <a onclick="scrollToSection('soil-tips')">Soil Health</a>
+                <a onclick="scrollToSection('resources')">Resources</a>
+                <a onclick="scrollToSection('contact')">Contact</a>
+                <select class="language-selector" id="languageSelect" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="bn">বাংলা</option>
+                </select>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner" id="home">
+        <h1 data-key="banner_title">Helping Farmers Grow Better, Sustainably</h1>
+        <p data-key="banner_subtitle">Master the art of balanced fertilizer use for healthier soil and better crops</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Overview Section -->
+        <section id="overview">
+            <h2 data-key="overview_title">Why Fertilizer Matters</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🌱</div>
+                    <h3 data-key="card1_title">Soil Health</h3>
+                    <p data-key="card1_desc">Balanced fertilizers replenish essential nutrients, maintaining soil fertility for years to come.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📈</div>
+                    <h3 data-key="card2_title">Increased Yield</h3>
+                    <p data-key="card2_desc">Proper fertilization increases crop productivity and quality, boosting your farm's profitability.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌍</div>
+                    <h3 data-key="card3_title">Sustainability</h3>
+                    <p data-key="card3_desc">Smart fertilizer use reduces environmental impact while supporting long-term farming success.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fertilizer Information -->
+        <section id="fertilizer-info">
+            <h2 data-key="fert_info_title">Fertilizer Types & Benefits</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'chemical')">
+                    <span data-key="tab_chemical">Chemical Fertilizers</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab(event, 'organic')">
+                    <span data-key="tab_organic">Organic Fertilizers</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab(event, 'bio')">
+                    <span data-key="tab_bio">Bio-Fertilizers</span>
+                </button>
+            </div>
+
+            <!-- Chemical Tab -->
+            <div id="chemical" class="tab-content active">
+                <div class="card">
+                    <h3 data-key="chemical_title">Chemical Fertilizers</h3>
+                    <p><strong data-key="chemical_uses">Uses:</strong> <span data-key="chemical_uses_desc">Rapid nutrient availability for high-yield farming</span></p>
+                    <p><strong data-key="chemical_benefits">Benefits:</strong></p>
+                    <ul>
+                        <li data-key="chem_benefit1">Fast nutrient absorption by plants</li>
+                        <li data-key="chem_benefit2">Easy to store and apply</li>
+                        <li data-key="chem_benefit3">Precise nutrient ratios (NPK)</li>
+                    </ul>
+                    <p><strong data-key="chemical_risks">Risks:</strong></p>
+                    <ul>
+                        <li data-key="chem_risk1">Can reduce soil organic matter</li>
+                        <li data-key="chem_risk2">Environmental runoff concerns</li>
+                        <li data-key="chem_risk3">Requires careful application</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Organic Tab -->
+            <div id="organic" class="tab-content">
+                <div class="card">
+                    <h3 data-key="organic_title">Organic Fertilizers</h3>
+                    <p><strong data-key="organic_uses">Uses:</strong> <span data-key="organic_uses_desc">Sustainable farming with long-term soil improvement</span></p>
+                    <p><strong data-key="organic_benefits">Benefits:</strong></p>
+                    <ul>
+                        <li data-key="org_benefit1">Improves soil structure and water retention</li>
+                        <li data-key="org_benefit2">Adds beneficial microorganisms</li>
+                        <li data-key="org_benefit3">Environmentally safe and sustainable</li>
+                    </ul>
+                    <p><strong data-key="organic_risks">Risks:</strong></p>
+                    <ul>
+                        <li data-key="org_risk1">Slower nutrient release</li>
+                        <li data-key="org_risk2">Requires more volume to be effective</li>
+                        <li data-key="org_risk3">More expensive per unit</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bio Tab -->
+            <div id="bio" class="tab-content">
+                <div class="card">
+                    <h3 data-key="bio_title">Bio-Fertilizers</h3>
+                    <p><strong data-key="bio_uses">Uses:</strong> <span data-key="bio_uses_desc">Biological nitrogen fixation and nutrient solubilization</span></p>
+                    <p><strong data-key="bio_benefits">Benefits:</strong></p>
+                    <ul>
+                        <li data-key="bio_benefit1">Reduces chemical fertilizer dependency</li>
+                        <li data-key="bio_benefit2">Enriches soil with beneficial bacteria</li>
+                        <li data-key="bio_benefit3">Cost-effective long-term solution</li>
+                    </ul>
+                    <p><strong data-key="bio_risks">Risks:</strong></p>
+                    <ul>
+                        <li data-key="bio_risk1">Effectiveness depends on soil conditions</li>
+                        <li data-key="bio_risk2">Requires proper storage and timing</li>
+                        <li data-key="bio_risk3">Results may take time to show</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendation Tool -->
+        <section id="tool">
+            <h2 data-key="tool_title">Personalized Fertilizer Recommendation Tool</h2>
+            <p data-key="tool_desc">Enter your crop details to receive tailored fertilizer recommendations based on best practices.</p>
+            
+            <form class="recommendation-form" onsubmit="generateRecommendation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="crop" data-key="label_crop">Select Crop Type *</label>
+                        <select id="crop" required>
+                            <option value="">-- Select a Crop --</option>
+                            <option value="rice">Rice</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="corn">Corn (Maize)</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="sugarcane">Sugarcane</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="pulses">Pulses</option>
+                            <option value="fruits">Fruits</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soilType" data-key="label_soil">Soil Type *</label>
+                        <select id="soilType" required>
+                            <option value="">-- Select Soil Type --</option>
+                            <option value="loamy">Loamy Soil</option>
+                            <option value="clay">Clay Soil</option>
+                            <option value="sandy">Sandy Soil</option>
+                            <option value="silt">Silt Soil</option>
+                            <option value="alluvial">Alluvial Soil</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="areaSize" data-key="label_area">Farm Area (in acres) *</label>
+                        <input type="number" id="areaSize" min="0.1" step="0.1" required placeholder="e.g., 2.5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="prevFert" data-key="label_prev">Previous Fertilizer Used</label>
+                    <input type="text" id="prevFert" placeholder="e.g., Urea, DAP">
+                </div>
+
+                <button type="submit" data-key="btn_recommend">Get Recommendations</button>
+            </form>
+
+            <div class="recommendation-result" id="results">
+                <h3 data-key="rec_results_title">Your Fertilizer Recommendations</h3>
+                <div id="recommendationContent"></div>
+            </div>
+        </section>
+
+        <!-- Soil Health Tips -->
+        <section id="soil-tips">
+            <h2 data-key="soil_title">Soil Health & Sustainability Tips</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🔄</div>
+                    <h3 data-key="tip1_title">Crop Rotation</h3>
+                    <p data-key="tip1_desc">Rotate crops annually to break pest cycles, reduce fertilizer needs, and maintain soil fertility naturally.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🍃</div>
+                    <h3 data-key="tip2_title">Mulching</h3>
+                    <p data-key="tip2_desc">Apply organic mulch to retain soil moisture, regulate temperature, and gradually decompose into nutrients.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🚱</div>
+                    <h3 data-key="tip3_title">Water Management</h3>
+                    <p data-key="tip3_desc">Use drip irrigation and avoid overwatering to prevent nutrient leaching and reduce water waste.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🪨</div>
+                    <h3 data-key="tip4_title">Composting</h3>
+                    <p data-key="tip4_desc">Create compost from farm waste to enrich soil with organic matter and essential nutrients.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧪</div>
+                    <h3 data-key="tip5_title">Soil Testing</h3>
+                    <p data-key="tip5_desc">Test soil annually to understand nutrient levels and adjust fertilizer application accordingly.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌾</div>
+                    <h3 data-key="tip6_title">Cover Crops</h3>
+                    <p data-key="tip6_desc">Plant legumes during off-season to fix nitrogen and prevent soil erosion naturally.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Educational Resources -->
+        <section id="resources">
+            <h2 data-key="resources_title">Educational Resources</h2>
+
+            <h3 data-key="faq_heading">Frequently Asked Questions</h3>
+            <div id="faqContainer">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span data-key="faq1_q">What is the best time to apply fertilizers?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-key="faq1_a">Generally, fertilizers should be applied during the planting season or early growth phase. For nitrogen, split applications during the season work best. Check local guidelines for your specific crop.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span data-key="faq2_q">How can I reduce fertilizer costs?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-key="faq2_a">Use soil testing to apply only what's needed. Mix organic and chemical fertilizers, practice crop rotation, and use bio-fertilizers. Also, explore government subsidy schemes available for farmers.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span data-key="faq3_q">What does NPK mean?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-key="faq3_a">NPK stands for Nitrogen (N), Phosphorus (P), and Potassium (K) - the three primary nutrients in fertilizers. Nitrogen promotes leaf growth, phosphorus strengthens roots, and potassium improves overall plant health.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span data-key="faq4_q">Is organic farming more profitable?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-key="faq4_a">While initial conversions take 2-3 years, organic farming can be more profitable long-term due to premium prices and reduced input costs. Government subsidies also support organic farming transitions.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span data-key="faq5_q">How do I prevent soil degradation?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-key="faq5_a">Practice crop rotation, avoid excessive tilling, maintain soil moisture, add organic matter regularly, and use balanced fertilization. Cover crops and mulching also help prevent degradation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 3rem;" data-key="resources_heading">Government Schemes & Subsidies</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3 data-key="scheme1_title">PM Kishan</h3>
+                    <p data-key="scheme1_desc">Direct income support to farmers across India for agricultural inputs including fertilizers.</p>
+                </div>
+                <div class="card">
+                    <h3 data-key="scheme2_title">Soil Health Card Scheme</h3>
+                    <p data-key="scheme2_desc">Free soil testing services and personalized recommendations for balanced nutrient management.</p>
+                </div>
+                <div class="card">
+                    <h3 data-key="scheme3_title">Paramparagat Krishi Vikas</h3>
+                    <p data-key="scheme3_desc">Subsidy program promoting organic farming and reduction of chemical fertilizer dependency.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 data-key="contact_title">Get Expert Advice</h2>
+            <p data-key="contact_desc">Have questions? Our agricultural experts are here to help with personalized guidance for your farm.</p>
+
+            <form class="recommendation-form" onsubmit="submitContact(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name" data-key="label_name">Full Name *</label>
+                        <input type="text" id="name" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-key="label_email">Email *</label>
+                        <input type="email" id="email" required placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone" data-key="label_phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="location" data-key="label_location">Farm Location/State</label>
+                        <input type="text" id="location" placeholder="Your state/region">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message" data-key="label_message">Your Question/Message *</label>
+                    <textarea id="message" required placeholder="Tell us about your farming challenge..."></textarea>
+                </div>
+
+                <button type="submit" data-key="btn_submit">Send Message</button>
+            </form>
+
+            <div class="success-message" id="successMessage" data-key="success_msg">
+                ✓ Thank you! Your message has been received. We'll get back to you soon.
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🌾 Fertilizer Guide</h3>
+                <p data-key="footer_desc">Empowering farmers with knowledge for sustainable and profitable agriculture.</p>
+            </div>
+            <div class="footer-section">
+                <h3 data-key="footer_links">Quick Links</h3>
+                <ul>
+                    <li><a onclick="scrollToSection('fertilizer-info')" data-key="footer_link1">Fertilizer Types</a></li>
+                    <li><a onclick="scrollToSection('soil-tips')" data-key="footer_link2">Soil Health</a></li>
+                    <li><a onclick="scrollToSection('resources')" data-key="footer_link3">Resources</a></li>
+                    <li><a onclick="scrollToSection('contact')" data-key="footer_link4">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-key="footer_follow">Follow Us</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">WhatsApp</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-key="footer_contact">Contact Info</h3>
+                <ul>
+                    <li>📧 Email: info@fertilizer-guide.com</li>
+                    <li>📞 Phone: 1-800-FARM-HELP</li>
+                    <li>🕒 Available: 6 AM - 6 PM (IST)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-key="footer_copy">&copy; 2025 Fertilizer Usage Guide. All rights reserved. | Promoting Sustainable Farming</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                banner_title: "Helping Farmers Grow Better, Sustainably",
+                banner_subtitle: "Master the art of balanced fertilizer use for healthier soil and better crops",
+                overview_title: "Why Fertilizer Matters",
+                card1_title: "Soil Health",
+                card1_desc: "Balanced fertilizers replenish essential nutrients, maintaining soil fertility for years to come.",
+                card2_title: "Increased Yield",
+                card2_desc: "Proper fertilization increases crop productivity and quality, boosting your farm's profitability.",
+                card3_title: "Sustainability",
+                card3_desc: "Smart fertilizer use reduces environmental impact while supporting long-term farming success.",
+                fert_info_title: "Fertilizer Types & Benefits",
+                tab_chemical: "Chemical Fertilizers",
+                tab_organic: "Organic Fertilizers",
+                tab_bio: "Bio-Fertilizers",
+                chemical_title: "Chemical Fertilizers",
+                chemical_uses: "Uses:",
+                chemical_uses_desc: "Rapid nutrient availability for high-yield farming",
+                chemical_benefits: "Benefits:",
+                chem_benefit1: "Fast nutrient absorption by plants",
+                chem_benefit2: "Easy to store and apply",
+                chem_benefit3: "Precise nutrient ratios (NPK)",
+                chemical_risks: "Risks:",
+                chem_risk1: "Can reduce soil organic matter",
+                chem_risk2: "Environmental runoff concerns",
+                chem_risk3: "Requires careful application",
+                organic_title: "Organic Fertilizers",
+                organic_uses: "Uses:",
+                organic_uses_desc: "Sustainable farming with long-term soil improvement",
+                organic_benefits: "Benefits:",
+                org_benefit1: "Improves soil structure and water retention",
+                org_benefit2: "Adds beneficial microorganisms",
+                org_benefit3: "Environmentally safe and sustainable",
+                organic_risks: "Risks:",
+                org_risk1: "Slower nutrient release",
+                org_risk2: "Requires more volume to be effective",
+                org_risk3: "More expensive per unit",
+                bio_title: "Bio-Fertilizers",
+                bio_uses: "Uses:",
+                bio_uses_desc: "Biological nitrogen fixation and nutrient solubilization",
+                bio_benefits: "Benefits:",
+                bio_benefit1: "Reduces chemical fertilizer dependency",
+                bio_benefit2: "Enriches soil with beneficial bacteria",
+                bio_benefit3: "Cost-effective long-term solution",
+                bio_risks: "Risks:",
+                bio_risk1: "Effectiveness depends on soil conditions",
+                bio_risk2: "Requires proper storage and timing",
+                bio_risk3: "Results may take time to show",
+                tool_title: "Personalized Fertilizer Recommendation Tool",
+                tool_desc: "Enter your crop details to receive tailored fertilizer recommendations based on best practices.",
+                label_crop: "Select Crop Type *",
+                label_soil: "Soil Type *",
+                label_area: "Farm Area (in acres) *",
+                label_prev: "Previous Fertilizer Used",
+                btn_recommend: "Get Recommendations",
+                rec_results_title: "Your Fertilizer Recommendations",
+                soil_title: "Soil Health & Sustainability Tips",
+                tip1_title: "Crop Rotation",
+                tip1_desc: "Rotate crops annually to break pest cycles, reduce fertilizer needs, and maintain soil fertility naturally.",
+                tip2_title: "Mulching",
+                tip2_desc: "Apply organic mulch to retain soil moisture, regulate temperature, and gradually decompose into nutrients.",
+                tip3_title: "Water Management",
+                tip3_desc: "Use drip irrigation and avoid overwatering to prevent nutrient leaching and reduce water waste.",
+                tip4_title: "Composting",
+                tip4_desc: "Create compost from farm waste to enrich soil with essential nutrients.",
+                tip5_title: "Soil Testing",
+                tip5_desc: "Test soil annually to understand nutrient levels and adjust fertilizer application accordingly.",
+                tip6_title: "Cover Crops",
+                tip6_desc: "Plant legumes during off-season to fix nitrogen and prevent soil erosion naturally.",
+                resources_title: "Educational Resources",
+                faq_heading: "Frequently Asked Questions",
+                faq1_q: "What is the best time to apply fertilizers?",
+                faq1_a: "Generally, fertilizers should be applied during the planting season or early growth phase. For nitrogen, split applications during the season work best. Check local guidelines for your specific crop.",
+                faq2_q: "How can I reduce fertilizer costs?",
+                faq2_a: "Use soil testing to apply only what's needed. Mix organic and chemical fertilizers, practice crop rotation, and use bio-fertilizers. Also, explore government subsidy schemes available for farmers.",
+                faq3_q: "What does NPK mean?",
+                faq3_a: "NPK stands for Nitrogen (N), Phosphorus (P), and Potassium (K) - the three primary nutrients in fertilizers. Nitrogen promotes leaf growth, phosphorus strengthens roots, and potassium improves overall plant health.",
+                faq4_q: "Is organic farming more profitable?",
+                faq4_a: "While initial conversions take 2-3 years, organic farming can be more profitable long-term due to premium prices and reduced input costs. Government subsidies also support organic farming transitions.",
+                faq5_q: "How do I prevent soil degradation?",
+                faq5_a: "Practice crop rotation, avoid excessive tilling, maintain soil moisture, add organic matter regularly, and use balanced fertilization. Cover crops and mulching also help prevent degradation.",
+                resources_heading: "Government Schemes & Subsidies",
+                scheme1_title: "PM Kishan",
+                scheme1_desc: "Direct income support to farmers across India for agricultural inputs including fertilizers.",
+                scheme2_title: "Soil Health Card Scheme",
+                scheme2_desc: "Free soil testing services and personalized recommendations for balanced nutrient management.",
+                scheme3_title: "Paramparagat Krishi Vikas",
+                scheme3_desc: "Subsidy program promoting organic farming and reduction of chemical fertilizer dependency.",
+                contact_title: "Get Expert Advice",
+                contact_desc: "Have questions? Our agricultural experts are here to help with personalized guidance for your farm.",
+                label_name: "Full Name *",
+                label_email: "Email *",
+                label_phone: "Phone Number",
+                label_location: "Farm Location/State",
+                label_message: "Your Question/Message *",
+                btn_submit: "Send Message",
+                success_msg: "✓ Thank you! Your message has been received. We'll get back to you soon.",
+                footer_desc: "Empowering farmers with knowledge for sustainable and profitable agriculture.",
+                footer_links: "Quick Links",
+                footer_link1: "Fertilizer Types",
+                footer_link2: "Soil Health",
+                footer_link3: "Resources",
+                footer_link4: "Contact Us",
+                footer_follow: "Follow Us",
+                footer_contact: "Contact Info",
+                footer_copy: "&copy; 2025 Fertilizer Usage Guide. All rights reserved. | Promoting Sustainable Farming"
+            },
+            hi: {
+                banner_title: "किसानों को बेहतर, टिकाऊ तरीके से बढ़ने में मदद करना",
+                banner_subtitle: "संतुलित उर्वरक उपयोग की कला में महारत हासिल करें",
+                overview_title: "उर्वरक क्यों महत्वपूर्ण है",
+                card1_title: "मिट्टी का स्वास्थ्य",
+                card1_desc: "संतुलित उर्वरक आवश्यक पोषक तत्वों को फिर से भरते हैं",
+                card2_title: "पैदावार में वृद्धि",
+                card2_desc: "उचित उर्वरक से फसल उत्पादकता बढ़ती है",
+                card3_title: "स्थिरता",
+                card3_desc: "स्मार्ट उर्वरक उपयोग पर्यावरण प्रभाव को कम करता है",
+                fert_info_title: "उर्वरक प्रकार और लाभ",
+                tab_chemical: "रासायनिक उर्वरक",
+                tab_organic: "जैविक उर्वरक",
+                tab_bio: "जैव-उर्वरक",
+                chemical_title: "रासायनिक उर्वरक",
+                chemical_uses: "उपयोग:",
+                chemical_uses_desc: "तेजी से पोषक तत्व की उपलब्धता",
+                chemical_benefits: "लाभ:",
+                chem_benefit1: "पौधों द्वारा तेजी से पोषक तत्व अवशोषण",
+                chem_benefit2: "भंडारण और अनुप्रयोग में आसान",
+                chem_benefit3: "सटीक पोषक तत्व अनुपात (NPK)",
+                chemical_risks: "जोखिम:",
+                chem_risk1: "मिट्टी के जैविक पदार्थ में कमी",
+                chem_risk2: "पर्यावरणीय बहाव की चिंताएं",
+                chem_risk3: "सावधान आवेदन की आवश्यकता",
+                organic_title: "जैविक उर्वरक",
+                organic_uses: "उपयोग:",
+                organic_uses_desc: "दीर्घकालीन मिट्टी सुधार के साथ टिकाऊ खेती",
+                organic_benefits: "लाभ:",
+                org_benefit1: "मिट्टी की संरचना में सुधार",
+                org_benefit2: "लाभकारी सूक्ष्मजीव जोड़ता है",
+                org_benefit3: "पर्यावरण के लिए सुरक्षित",
+                organic_risks: "जोखिम:",
+                org_risk1: "धीमी पोषक तत्व रिलीज",
+                org_risk2: "प्रभावी होने के लिए अधिक मात्रा की आवश्यकता",
+                org_risk3: "अधिक महंगा प्रति इकाई",
+                bio_title: "जैव-उर्वरक",
+                bio_uses: "उपयोग:",
+                bio_uses_desc: "जैविक नाइट्रोजन स्थिरीकरण",
+                bio_benefits: "लाभ:",
+                bio_benefit1: "रासायनिक उर्वरक निर्भरता कम करता है",
+                bio_benefit2: "मिट्टी को लाभकारी बैक्टीरिया से समृद्ध करता है",
+                bio_benefit3: "लागत प्रभावी दीर्घकालीन समाधान",
+                bio_risks: "जोखिम:",
+                bio_risk1: "प्रभावशीलता मिट्टी की स्थिति पर निर्भर करती है",
+                bio_risk2: "उचित भंडारण और समय की आवश्यकता",
+                bio_risk3: "परिणाम दिखाने में समय लग सकता है",
+                tool_title: "व्यक्तिगत उर्वरक सिफारिश उपकरण",
+                tool_desc: "अपने फसल विवरण दर्ज करें सिफारिशें प्राप्त करने के लिए",
+                label_crop: "फसल का प्रकार चुनें *",
+                label_soil: "मिट्टी का प्रकार *",
+                label_area: "खेत का क्षेत्र (एकड़ में) *",
+                label_prev: "पिछली उर्वरक प्रयुक्त",
+                btn_recommend: "सिफारिशें प्राप्त करें",
+                rec_results_title: "आपकी उर्वरक सिफारिशें",
+                soil_title: "मिट्टी का स्वास्थ्य और स्थिरता सुझाव",
+                tip1_title: "फसल चक्र",
+                tip1_desc: "कीटों के चक्र को तोड़ने के लिए वार्षिक फसल घुमाएं",
+                tip2_title: "मल्चिंग",
+                tip2_desc: "जैविक मल्च लागू करें नमी को बनाए रखने के लिए",
+                tip3_title: "जल प्रबंधन",
+                tip3_desc: "ड्रिप सिंचाई का उपयोग करें",
+                tip4_title: "खाद",
+                tip4_desc: "खेत के कचरे से खाद बनाएं",
+                tip5_title: "मिट्टी परीक्षण",
+                tip5_desc: "पोषक तत्वों को समझने के लिए वार्षिक परीक्षण करें",
+                tip6_title: "कवर क्रॉप्स",
+                tip6_desc: "नाइट्रोजन को ठीक करने के लिए फलियां लगाएं",
+                resources_title: "शैक्षणिक संसाधन",
+                faq_heading: "अक्सर पूछे जाने वाले प्रश्न",
+                faq1_q: "उर्वरक लगाने का सर्वोत्तम समय क्या है?",
+                faq1_a: "आमतौर पर, उर्वरक रोपण के मौसम में लगाया जाता है",
+                faq2_q: "मैं उर्वरक की लागत कैसे कम कर सकता हूं?",
+                faq2_a: "मिट्टी परीक्षण का उपयोग करें सही मात्रा निर्धारित करने के लिए",
+                faq3_q: "NPK का क्या मतलब है?",
+                faq3_a: "NPK नाइट्रोजन, फॉस्फोरस और पोटेशियम के लिए खड़ा है",
+                faq4_q: "क्या जैविक खेती अधिक लाभजनक है?",
+                faq4_a: "जैविक खेती दीर्घकाल में अधिक लाभजनक हो सकती है",
+                faq5_q: "मैं मिट्टी के क्षरण को कैसे रोक सकता हूं?",
+                faq5_a: "फसल चक्र का अभ्यास करें और जैविक पदार्थ जोड़ें",
+                resources_heading: "सरकारी योजनाएं और सब्सिडी",
+                scheme1_title: "पीएम किसान",
+                scheme1_desc: "किसानों को प्रत्यक्ष आय समर्थन",
+                scheme2_title: "मिट्टी स्वास्थ्य कार्ड योजना",
+                scheme2_desc: "मुफ्त मिट्टी परीक्षण सेवाएं",
+                scheme3_title: "परम्परागत कृषि विकास",
+                scheme3_desc: "जैविक खेती को बढ़ावा देने वाली सब्सिडी योजना",
+                contact_title: "विशेषज्ञ सलाह प्राप्त करें",
+                contact_desc: "प्रश्न हैं? हमारे कृषि विशेषज्ञ यहाँ हैं",
+                label_name: "पूरा नाम *",
+                label_email: "ईमेल *",
+                label_phone: "फोन नंबर",
+                label_location: "खेत का स्थान/राज्य",
+                label_message: "आपका प्रश्न/संदेश *",
+                btn_submit: "संदेश भेजें",
+                success_msg: "✓ धन्यवाद! आपका संदेश प्राप्त हुआ है",
+                footer_desc: "किसानों को टिकाऊ कृषि के लिए सशक्त बनाना",
+                footer_links: "त्वरित लिंक",
+                footer_link1: "उर्वरक प्रकार",
+                footer_link2: "मिट्टी स्वास्थ्य",
+                footer_link3: "संसाधन",
+                footer_link4: "हमसे संपर्क करें",
+                footer_follow: "हमें फॉलो करें",
+                footer_contact: "संपर्क जानकारी",
+                footer_copy: "&copy; 2025 उर्वरक उपयोग मार्गदर्शन। सर्वाधिकार सुरक्षित"
+            },
+            te: {
+                banner_title: "రైతులను మెరుగైన, నిరంతర మార్గంలో ఎదుగోవడానికి సహాయం చేయడం",
+                banner_subtitle: "సమతుల్య సారవంత వాడకం యొక్క కళ్లను నేర్చుకోండి",
+                overview_title: "సారవంత ఎందుకు ముఖ్యమైనది",
+                card1_title: "మట్టి ఆరోగ్యం",
+                card1_desc: "సమతుల్య సారవంతాలు అవసరమైన పోషకాలను పూర్తి చేస్తాయి",
+                card2_title: "ఫలితం పెరుగుతుంది",
+                card2_desc: "సరైన సారవంతం ఫసల్ ఉత్పాదకతను పెంచుతుంది",
+                card3_title: "స్థిరత",
+                card3_desc: "స్మార్ట్ సారవంత వాడకం పర్యावరణ ప్రభావాన్ని తగ్గిస్తుంది",
+                tool_title: "వ్యక్తిగత సారవంత సిఫారసు సాధనం",
+                btn_recommend: "సిఫారసులను పొందండి",
+                contact_title: "నిపుణ సలహా పొందండి",
+                btn_submit: "సందేశ పంపండి",
+                success_msg: "✓ ధన్యవాదాలు! మీ సందేశ గ్రహించబడింది"
+            },
+            ta: {
+                banner_title: "விவசாயிகளுக்கு மேலும் சிறந்த, நிலையான வழியில் வளரக் உதவுதல்",
+                banner_subtitle: "சமநிலை உரம் வளர்த்தலின் கலையை மாஸ்டர் செய்யுங்கள்",
+                overview_title: "உரம் ஏன் முக்கியமானது",
+                card1_title: "மண் ஆரோக்கியம்",
+                card1_desc: "சமநிலை உரங்கள் தேவையான ஊட்டச்சத்தை மீட்டெடுக்கின்றன",
+                card2_title: "விளைச்சல் அதிகரிக்கிறது",
+                card2_desc: "சரியான உரம் பயிர் உற்பादகத்தை அதிகரிக்கிறது",
+                card3_title: "நிலைத்தன்மை",
+                card3_desc: "ஸ்மார்ட் உரம் பயன்பாடு சுற்றுச்சூழல் প्रभाव को कम करता है",
+                tool_title: "ব্যক్তিগত உরম সুপারिश হাতিয়ার",
+                btn_recommend: "সুপারিশ পান",
+                contact_title: "বিশেষজ্ঞ পরামर्श পান",
+                btn_submit: "বার्তা भेजें",
+                success_msg: "✓ ধন্যবাद! আপনার বার्ता গ्रहণ করা হয়েছে"
+            },
+            bn: {
+                banner_title: "কৃষকদের আরও ভাল, টেকসই উপায়ে বৃদ্ধি পেতে সাহায্য করা",
+                banner_subtitle: "সুষম সার ব্যবহারের শিল্প আয়ত্ত করুন",
+                overview_title: "সার কেন গুরুত্বপूর্ণ",
+                card1_title: "মাটির স্বাস্থ্য",
+                card1_desc: "সুষম সার অপরिহার্य পুষ્टি পুনরায় পূরণ করে",
+                card2_title: "ফলন বৃদ্ধি",
+                card2_desc: "সঠিক সার ফসলের উৎপাদনশীলতা বৃদ্ধি করে",
+                card3_title: "স্থিতিশীলতা",
+                card3_desc: "স্মার্ট সার ব্যবহার পরিবেশগত প्रभاव কমায়",
+                tool_title: "ব্যক্তিগত সার সুপারিশ সরঞ্জাম",
+                btn_recommend: "সুপারিশ পান",
+                contact_title: "বিশেষজ্ঞ পরামর্শ পান",
+                btn_submit: "বার্তা পাঠান",
+                success_msg: "✓ ধন্যবাদ! আপনার বার্তা গ্রহণ করা হয়েছে"
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        // Change language function
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('language', lang);
+            updatePageText();
+        }
+
+        // Update page text based on language
+        function updatePageText() {
+            const elements = document.querySelectorAll('[data-key]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[currentLanguage][key]) {
+                    el.textContent = translations[currentLanguage][key];
+                }
+            });
+        }
+
+        // Switch tabs
+        function switchTab(e, tabName) {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            tabContents.forEach(tab => tab.classList.remove('active'));
+
+            e.target.closest('.tab-btn').classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Toggle FAQ
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+
+            answer.classList.toggle('show');
+            toggle.classList.toggle('open');
+        }
+
+        // Scroll to section
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Generate recommendation
+        function generateRecommendation(e) {
+            e.preventDefault();
+
+            const crop = document.getElementById('crop').value;
+            const soilType = document.getElementById('soilType').value;
+            const areaSize = document.getElementById('areaSize').value;
+
+            const recommendations = {
+                rice: {
+                    loamy: { fertilizer: "NPK 20:20:15", dosage: "80-100 kg/acre", schedule: "50% at planting, 50% during tillering" },
+                    clay: { fertilizer: "NPK 15:20:20", dosage: "100-120 kg/acre", schedule: "Split in 3 doses" },
+                    sandy: { fertilizer: "NPK 25:15:15", dosage: "90-110 kg/acre", schedule: "50% base, 50% top-dressing" }
+                },
+                wheat: {
+                    loamy: { fertilizer: "NPK 20:15:15", dosage: "70-90 kg/acre", schedule: "At sowing and tillering" },
+                    clay: { fertilizer: "NPK 15:20:20", dosage: "80-100 kg/acre", schedule: "50% at sowing, 50% at ZC32" },
+                    sandy: { fertilizer: "NPK 25:15:10", dosage: "85-105 kg/acre", schedule: "Split applications" }
+                },
+                corn: {
+                    loamy: { fertilizer: "NPK 20:15:15", dosage: "100-120 kg/acre", schedule: "At planting and 4-6 leaf stage" },
+                    clay: { fertilizer: "NPK 15:20:20", dosage: "110-130 kg/acre", schedule: "50% base, 50% side-dress" },
+                    sandy: { fertilizer: "NPK 25:10:10", dosage: "100-120 kg/acre", schedule: "Split in 2 doses" }
+                },
+                cotton: {
+                    loamy: { fertilizer: "NPK 20:15:20", dosage: "50-70 kg/acre", schedule: "At sowing, flowering, and boll formation" },
+                    sandy: { fertilizer: "NPK 25:10:15", dosage: "60-80 kg/acre", schedule: "Multiple splits recommended" },
+                    silt: { fertilizer: "NPK 15:20:25", dosage: "55-75 kg/acre", schedule: "At planting and peak season" }
+                },
+                vegetables: {
+                    loamy: { fertilizer: "NPK 25:20:15", dosage: "80-100 kg/acre", schedule: "At planting and weekly basis" },
+                    alluvial: { fertilizer: "NPK 20:20:20", dosage: "90-110 kg/acre", schedule: "Split applications" }
+                }
+            };
+
+            const rec = recommendations[crop] && recommendations[crop][soilType];
+            if (rec) {
+                const totalFertilizer = (parseFloat(rec.dosage) * parseFloat(areaSize)).toFixed(2);
+                const html = `
+                    <div class="result-item">
+                        <strong>Recommended Fertilizer:</strong> ${rec.fertilizer}
+                    </div>
+                    <div class="result-item">
+                        <strong>Dosage per Acre:</strong> ${rec.dosage}
+                    </div>
+                    <div class="result-item">
+                        <strong>Total for Your Farm (${areaSize} acres):</strong> ${totalFertilizer} kg
+                    </div>
+                    <div class="result-item">
+                        <strong>Application Schedule:</strong> ${rec.schedule}
+                    </div>
+                    <div class="result-item">
+                        <strong>Additional Tips:</strong> Conduct soil testing before applying. Combine with organic matter for best results. Store fertilizer in dry place.
+                    </div>
+                `;
+                document.getElementById('recommendationContent').innerHTML = html;
+                document.getElementById('results').classList.add('show');
+            }
+        }
+
+        // Submit contact form
+        function submitContact(e) {
+            e.preventDefault();
+            document.getElementById('successMessage').classList.add('show');
+            e.target.reset();
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.remove('show');
+            }, 5000);
+        }
+
+        // Toggle menu
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.style.display = nav.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // Load language on page load
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('language');
+            if (saved) {
+                currentLanguage = saved;
+                document.getElementById('languageSelect').value = saved;
+            }
+            updatePageText();
+        });
+    </script>
+</body>
+</html>
